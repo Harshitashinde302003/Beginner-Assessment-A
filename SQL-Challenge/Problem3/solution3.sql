@@ -1,1 +1,25 @@
 -- write your solution here
+-- output 1 
+
+SELECT 
+    TEST_ID,
+    MARKS
+FROM(
+    SELECT TEST_ID,
+    MARKS,
+    LAG(MARKS) OVER(ORDER BY TEST_ID) AS PREV_MARKS
+    FROM student_marks
+)T 
+WHERE MARKS > PREV_MARKS OR PREV_MARKS IS NULL;
+
+-- output2 
+SELECT 
+    TEST_ID,
+    MARKS
+FROM(
+    SELECT TEST_ID,
+    MARKS,
+    LAG(MARKS) OVER(ORDER BY TEST_ID) AS PREV_MARKS
+    FROM student_marks
+)T 
+WHERE MARKS > PREV_MARKS
